@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoList1.MainPage" 
+             Title="Планировщик" 
+             BackgroundColor="#f8f9fa">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <Label Text="Мои проекты"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#2c3e50"
+                   VerticalOptions="Center"/>
+
+            <Button Grid.Column="1"
+                    Text="🏷️ Теги"
+                    BackgroundColor="#9b59b6"
+                    TextColor="White"
+                    FontSize="14"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    WidthRequest="100"
+                    Clicked="TagsRedact_Clicked"/>
+        </Grid>
+
+        <CollectionView x:Name="ProjectsList"
+                      Grid.Row="1"
+                      ItemsLayout="VerticalGrid, 2"
+                      EmptyView="Нет проектов. Создайте первый!">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White"
+                            Stroke="#dee2e6"
+                            StrokeThickness="1"
+                            Margin="5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Grid Padding="15">
+                            <VerticalStackLayout Spacing="10">
+                                <Border IsVisible="{Binding TagId, Converter={StaticResource NullToBoolConverter}}"
+                                        BackgroundColor="{Binding TagColor}"
+                                        StrokeThickness="0"
+                                        Padding="5,2"
+                                        HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5" />
+                                    </Border.StrokeShape>
+                                    <Label Text="{Binding TagName}"
+                                           TextColor="White"
+                                           FontSize="10"
+                                           FontAttributes="Bold"/>
+                                </Border>
+
+                                <Label Text="{Binding Name}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       TextColor="#2c3e50"/>
+                                <Label Text="{Binding Description}" 
+                                       FontSize="12" 
+                                       TextColor="#7f8c8d"
+                                       MaxLines="2"/>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <Button Text="Открыть" 
+                                          BackgroundColor="#3498db"
+                                          TextColor="White"
+                                          CornerRadius="10"
+                                          HeightRequest="35"
+                                          Clicked="OpenProject_Clicked"
+                                          CommandParameter="{Binding .}"/>
+                                    <Button Text="Удалить"
+                                          Grid.Column="1"
+                                          BackgroundColor="#e74c3c"
+                                          TextColor="White"
+                                          CornerRadius="10"
+                                          HeightRequest="35"
+                                          Clicked="DeleteProject_Clicked"
+                                          CommandParameter="{Binding .}"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="+ Создать новый проект" 
+               Grid.Row="2"
+               BackgroundColor="#27ae60"
+               TextColor="White"
+               FontSize="16"
+               CornerRadius="25"
+               HeightRequest="50"
+               Clicked="AddProject_Clicked"
+               Margin="0,20,0,0"/>
+
+    </Grid>
+</ContentPage>

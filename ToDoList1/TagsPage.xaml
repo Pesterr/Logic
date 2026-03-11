@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoList1.TagsPage"
+             Title="Управление тегами">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="15" BackgroundColor="#f8f9fa">
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                Stroke="#dee2e6"
+                StrokeThickness="1"
+                Margin="0,0,0,15">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Padding="15">
+                <Label Text="Добавить новый тег"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#2c3e50"/>
+
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="0,10,0,0">
+                    <Entry x:Name="TagNameEntry"
+                           Placeholder="Название тега"
+                           Grid.Column="0"/>
+
+                    <BoxView x:Name="ColorBoxView"
+                             Grid.Column="1"
+                             CornerRadius="5"
+                             WidthRequest="50"
+                             HeightRequest="50"
+                             Color="#3498db"/>
+
+                    <Button Text="#"
+                           Grid.Column="2"
+                           BackgroundColor="#9b59b6"
+                           TextColor="White"
+                           WidthRequest="50"
+                           HeightRequest="50"
+                           CornerRadius="5"
+                           Clicked="PickColor_Clicked"/>
+                </Grid>
+
+                <Button Text="Добавить тег"
+                        Margin="0,10,0,0"
+                        BackgroundColor="#27ae60"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="45"
+                        Clicked="AddTag_Clicked"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView x:Name="TagsCollection"
+                        Grid.Row="1"
+                        EmptyView="Нет тегов. Добавьте первый!">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,0,0,10"
+                           Stroke="#dee2e6"
+                           StrokeThickness="1"
+                           BackgroundColor="{Binding Color}"
+                           HeightRequest="80">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10"/>
+                        </Border.StrokeShape>
+                        <Grid Padding="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Text="{Binding Name}"
+                                   Grid.Column="0"
+                                   TextColor="White"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+
+                            <Button Grid.Column="2"
+                                    Text="🗑️"
+                                    BackgroundColor="Transparent"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    Clicked="DeleteTag_Clicked"
+                                    CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2"
+                Text="← Назад к проектам"
+                Margin="0,15,0,0"
+                BackgroundColor="#3498db"
+                TextColor="White"
+                CornerRadius="10"
+                HeightRequest="45"
+                Clicked="Back_Clicked"/>
+
+    </Grid>
+</ContentPage>
